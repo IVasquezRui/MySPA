@@ -3,63 +3,117 @@ export interface ExperienceItem {
   period: string;
   role: string;
   organization: string;
+  location: string;
   description: string;
   current?: boolean;
-  type: "job" | "education" | "simulation";
-  skills?: string[];
+  type: "job" | "education" | "certification";
+  skills: string[];
 }
 
 export const experiencesData: ExperienceItem[] = [
   {
     id: "uneti-dev",
     period: "2026 — Actualidad",
-    role: "Desarrollador de Software",
+    role: "Jr. Software Developer (Desarrollador de Software Junior)",
     organization: "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
+    location: "Caracas, Venezuela",
     description:
-      "Desarrollo e ingeniería de la plataforma institucional desacoplada SD-UNETI (Next.js + WPGraphQL), diseño del agente conversacional institucional SISU con Model Context Protocol (MCP) y RAG en ChromaDB, y creación del Gateway defensivo CENTINELA (IDS/IPS con ML) en el Hackathon UNETI IA 2026.",
+      "Participación activa en el desarrollo de plataformas institucionales: frontend desacoplado de SD-UNETI (Next.js App Router y WPGraphQL), backend FastAPI e integración MCP/RAG para el asistente académico SISU, y prototipo defensivo CENTINELA (IDS/IPS con scikit-learn) presentado en el Hackathon UNETI IA 2026.",
     current: true,
     type: "job",
-    skills: ["Next.js", "Python", "FastAPI", "MCP", "Docker", "PostgreSQL", "ChromaDB"],
-  },
-  {
-    id: "forage-sims",
-    period: "2025 — 2026",
-    role: "Simulaciones Laborales & Certificaciones",
-    organization: "Forage Global Programs",
-    description:
-      "Datacom: Software Development Job Simulation (code reviews, depuración de incidencias y análisis de causa raíz). British Airways: Data Science Job Simulation (modelado predictivo de clientes y clasificación). Cybersecurity: Simulación de ataques de phishing y análisis de vulnerabilidades.",
-    type: "simulation",
-    skills: ["Code Review", "Data Science", "Cybersecurity", "Debugging", "Forensics"],
+    skills: ["Next.js", "TypeScript", "Python", "FastAPI", "MCP", "PostgreSQL", "Docker"],
   },
   {
     id: "dyaca-it",
     period: "2024 — 2025",
     role: "Soporte IT & Sistemas",
     organization: "Inversiones Dyaca 1812, C.A.",
+    location: "Caracas, Venezuela",
     description:
-      "Mantenimiento, respaldo y consistencia de bases de datos relacionales en sistemas administrativos corporativos. Automatización de tareas rutinarias de infraestructura, diagnóstico de estaciones de trabajo y aseguramiento de la red de área local.",
+      "Mantenimiento y verificación de consistencia en bases de datos administrativas, automatización de respaldos e incidencias de red local (LAN), y soporte técnico preventivo a estaciones de trabajo.",
     type: "job",
-    skills: ["Bases de Datos", "Redes LAN", "Mantenimiento Preventivo", "Automatización"],
+    skills: ["SQL & Respaldos", "Redes LAN", "Automatización", "Soporte Técnico"],
   },
   {
     id: "dem-tsj",
     period: "2022 — 2024",
-    role: "Analista Profesional I (Dirección de Informática)",
+    role: "Analista Profesional I — Dirección de Informática",
     organization: "Tribunal Supremo de Justicia (DEM-TSJ) · Jurisdicción Disciplinaria Judicial",
+    location: "Caracas, Venezuela",
     description:
-      "Administración y soporte de servicios compartidos corporativos en servidores Linux (Samba), soporte a cableado estructurado, resolución de incidencias de red e implementación de políticas de acceso para garantizar alta disponibilidad de los servicios judiciales.",
+      "Administración de servicios compartidos sobre servidores Linux (Samba), soporte a infraestructura de red y cableado estructurado, y atención de incidencias corporativas garantizando continuidad operativa.",
     type: "job",
-    skills: ["Linux Server", "Samba", "Infraestructura", "Cableado Estructurado", "Soporte Corporativo"],
+    skills: ["Linux Server", "Samba", "Infraestructura de Red", "Soporte Corporativo"],
   },
   {
     id: "uneti-student",
     period: "En Curso",
     role: "Estudiante de Ingeniería Informática",
     organization: "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
+    location: "Caracas, Venezuela",
     description:
-      "Formación universitaria rigurosa en ciencias de la computación, arquitectura de software, bases de datos, redes y algoritmos, complementada de manera continua con proyectos de software desplegados en producción real.",
+      "Formación académica en fundamentos de ciencias de la computación, estructuras de datos, algoritmos, bases de datos relacionales, redes y arquitectura de software aplicada a proyectos reales.",
     current: true,
     type: "education",
-    skills: ["Ingeniería de Software", "Algoritmos", "Estructuras de Datos", "Sistemas Distribuidos"],
+    skills: ["Ingeniería de Software", "Estructuras de Datos", "Bases de Datos", "Redes"],
+  },
+];
+
+export const certificationsData: ExperienceItem[] = [
+  {
+    id: "forage-datacom",
+    period: "Forage · Simulación Laboral",
+    role: "Software Development Job Simulation",
+    organization: "Datacom",
+    location: "Remoto",
+    description:
+      "Revisión técnica de aplicaciones web, diagnóstico de fallos funcionales y análisis de causa raíz para corrección de errores en código existente.",
+    type: "certification",
+    skills: ["Code Review", "Debugging", "Root Cause Analysis"],
+  },
+  {
+    id: "forage-ba",
+    period: "Forage · Simulación Laboral",
+    role: "Data Science Job Simulation",
+    organization: "British Airways",
+    location: "Remoto",
+    description:
+      "Análisis exploratorio de datos de comportamiento de clientes y entrenamiento de modelos predictivos de clasificación con Python y scikit-learn.",
+    type: "certification",
+    skills: ["Python", "scikit-learn", "Análisis de Datos"],
+  },
+  {
+    id: "forage-cyber",
+    period: "Forage · Simulación Laboral",
+    role: "Cybersecurity Job Simulation",
+    organization: "Programa de Ciberseguridad (Forage)",
+    location: "Remoto",
+    description:
+      "Evaluación de vectores de ingeniería social, diseño de pruebas de concienciación contra phishing y documentación de medidas de mitigación.",
+    type: "certification",
+    skills: ["Seguridad Defensiva", "Análisis de Riesgos", "Mitigación"],
+  },
+];
+
+export const engineeringPrinciples = [
+  {
+    title: "Contratos y Arquitectura Clara",
+    description:
+      "Definición previa de esquemas de entrada/salida (TypeScript y Pydantic v2), separación de responsabilidades por capas y código legible fácil de mantener en equipo.",
+  },
+  {
+    title: "Fundamentos Antes que Atajos",
+    description:
+      "Uso herramientas de asistencia con criterio técnico: toda línea integrada pasa por lectura crítica, validación de tipos, pruebas automatizadas y revisión de casos borde.",
+  },
+  {
+    title: "Seguridad Defensiva desde el Inicio",
+    description:
+      "Validación estricta de entradas en backend, protección de datos personales (PII), cabeceras HTTP seguras y principio de mínimo privilegio en rutas y tokens.",
+  },
+  {
+    title: "Rendimiento Medible",
+    description:
+      "Prioridad a Server Components (RSC), generación estática (SSG) para contenido sin estado por usuario, imágenes optimizadas y cero dependencias pesadas innecesarias.",
   },
 ];

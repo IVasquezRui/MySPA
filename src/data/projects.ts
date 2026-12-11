@@ -1,14 +1,21 @@
+export type ProjectCategory = "Backend & IA" | "Ciberseguridad" | "Full-Stack Web";
+
 export interface ProjectDetail {
   slug: string;
   name: string;
   tagline: string;
   badge: string;
+  category: ProjectCategory;
+  role: string;
   featured: boolean;
   summary: string;
-  githubUrl: string;
+  problem: string;
+  repoVisibility: "public" | "institutional";
+  githubUrl?: string;
   demoUrl?: string;
   technologies: string[];
   metrics: { label: string; value: string; desc: string }[];
+  learnings: string[];
   tabs: {
     demo: {
       title: string;
@@ -19,7 +26,7 @@ export interface ProjectDetail {
       title: string;
       description: string;
       highlights: { title: string; text: string }[];
-      diagramAscii?: string;
+      diagramAscii: string;
     };
     aiControl: {
       title: string;
@@ -44,16 +51,20 @@ export const projectsData: ProjectDetail[] = [
   {
     slug: "sisu",
     name: "SISU — Agente Virtual Académico",
-    tagline: "Célula 04 · Asistente Oficial SIS-UNETI",
-    badge: "Fase 1 Operativa · 235 FAQs",
+    tagline: "Célula 04 · Asistente Institucional SIS-UNETI",
+    badge: "Fase 1 Operativa",
+    category: "Backend & IA",
+    role: "Jr. Software Developer — Backend FastAPI, MCP & RAG",
     featured: true,
     summary:
-      "Asistente conversacional institucional con arquitectura en 3 capas (FAQs deterministas, RAG autenticado y escalado a soporte humano) gobernado por el Model Context Protocol (MCP).",
-    githubUrl: "https://github.com/IVasquezRui",
-    demoUrl: "#",
+      "Asistente conversacional universitario con enrutamiento en 3 capas (FAQs deterministas, RAG autenticado y escalado a soporte humano) bajo contratos estrictos de Model Context Protocol (MCP).",
+    problem:
+      "El personal académico recibía cientos de consultas repetitivas sobre normativas y estatus de inscripción sin un canal automatizado que protegiera los datos personales del estudiante.",
+    repoVisibility: "institutional",
     technologies: [
       "Python",
       "FastAPI",
+      "Pydantic v2",
       "MCP",
       "ChromaDB",
       "RAG",
@@ -62,117 +73,133 @@ export const projectsData: ProjectDetail[] = [
       "Docker",
     ],
     metrics: [
-      { label: "Base de Conocimiento", value: "235 FAQs", desc: "Reglamentos y directrices académicas validadas" },
-      { label: "Latencia P95", value: "< 180 ms", desc: "En consultas deterministas cacheadas con Redis" },
-      { label: "Seguridad PII", value: "100%", desc: "Redacción criptográfica previa a llamadas a LLM" },
+      {
+        label: "Base de Conocimiento",
+        value: "235 FAQs",
+        desc: "Reglamentos y directrices académicas indexadas y validadas",
+      },
+      {
+        label: "Latencia en Caché",
+        value: "< 180 ms",
+        desc: "Consultas deterministas resueltas con Redis sin invocar LLM",
+      },
+      {
+        label: "Control de Privacidad",
+        value: "100% PII",
+        desc: "Redacción automática de cédulas y correos antes del prompt",
+      },
+    ],
+    learnings: [
+      "Diseño de límites claros entre reglas deterministas y generación con LLM para evitar alucinaciones en normativas académicas.",
+      "Separación de scopes mediante tokens OAuth 2.1 RS256/JWKS para que cada herramienta MCP opere con privilegios mínimos.",
+      "Implementación de respaldo determinista automático cuando la API del modelo externo supera el umbral de latencia.",
     ],
     tabs: {
       demo: {
-        title: "Demo & Resumen Funcional",
+        title: "Resumen Funcional",
         description:
-          "Asistente conversacional oficial para el sistema universitario. Distingue estrictamente entre visitantes anónimos y estudiantes autenticados mediante JWT, consultando expedientes y reglamentos en tiempo real con capacidad de escalado humano.",
+          "Asistente institucional que separa estrictamente visitantes anónimos de estudiantes autenticados vía JWT, respondiendo consultas normativas y de expediente con trazabilidad.",
         highlights: [
           {
-            title: "Gating en 3 Capas",
-            text: "Capa 1 determinista (FAQs), Capa 2 con RAG seguro en ChromaDB, y Capa 3 para tickets con personal humano.",
+            title: "Enrutamiento en 3 Capas",
+            text: "Capa 1 determinista (FAQs cacheadas), Capa 2 con RAG acotado en ChromaDB y Capa 3 para escalado a soporte humano.",
           },
           {
-            title: "Cero Fuga de Datos",
-            text: "Redacción automática de PII y bloqueo de acceso a expedientes confidenciales si no existe sesión válida.",
+            title: "Cero Fuga de PII",
+            text: "Sanitización automática de datos sensibles y bloqueo de acceso a expedientes sin sesión autenticada.",
           },
         ],
       },
       architecture: {
-        title: "Arquitectura Técnica & Microservicios",
+        title: "Arquitectura de Servicios",
         description:
-          "Arquitectura de microservicios con backend en FastAPI. Implementación del servidor interno mcp-sisu bajo el Model Context Protocol (MCP) sobre HTTP interno de Docker, con autenticación OAuth 2.1 y tokens RS256/JWKS con scopes por herramienta.",
+          "Microservicios en FastAPI con servidor interno mcp-sisu bajo Model Context Protocol sobre red privada Docker Compose, caché de sesión en Redis y persistencia en PostgreSQL.",
         highlights: [
           {
-            title: "Vector Search & Cache",
-            text: "Indexación semántica de normativas en ChromaDB y memoria de tarea de alta velocidad en Redis.",
+            title: "Vector Search & Caché",
+            text: "Indexación de reglamentos oficiales en ChromaDB y almacenamiento temporal en Redis.",
           },
           {
-            title: "Entorno Reproducible",
-            text: "Orquestación completa con Docker Compose y suites de validación automatizada con Pytest.",
+            title: "Contenerización & Tests",
+            text: "Entorno reproducible con Docker Compose y suite de pruebas automatizadas con Pytest.",
           },
         ],
-        diagramAscii: `
-  [ Usuario / App ] ---> [ FastAPI Gateway :8000 ]
-                               |
-              +----------------+----------------+
-              |                                 |
-     [ Capa 1: Redis FAQ ]             [ Capa 2: MCP Server ]
-       (Caché Determinista)             (Tools & Authorization)
-                                                |
-                               +----------------+----------------+
-                               |                                 |
-                      [ ChromaDB Vector Store ]       [ Local / Cloud LLM ]
-                      (Normativas & RAG)              (Fallback Determ.)
-        `,
+        diagramAscii: `[ Cliente Web ] ---> [ FastAPI Gateway :8000 ]
+                           |
+          +----------------+----------------+
+          |                                 |
+ [ Capa 1: Redis FAQ ]             [ Capa 2: MCP Server ]
+   (Caché Determinista)              (Tools & Scopes)
+                                            |
+                           +----------------+----------------+
+                           |                                 |
+                  [ ChromaDB Vector ]              [ LLM / Fallback ]
+                  (Normativas RAG)                 (Plantilla Segura)`,
       },
       aiControl: {
-        title: "Supervisión Agéntica & AI Guardrails",
+        title: "Control & Guardrails de IA",
         description:
-          "Bucle agéntico estructurado: Plan → Act → Observe → Verify → Respond. La IA no tiene libertad de ejecutar mutaciones destructivas: las consultas son auditadas y las respuestas pasan por filtros contra Prompt Injection.",
+          "Bucle estructurado Plan → Act → Observe → Verify → Respond. El modelo no ejecuta mutaciones directas ni accede a registros sin contratos validados por Pydantic v2.",
         highlights: [
           {
-            title: "Respaldo Determinista",
-            text: "Si la API externa de LLM experimenta latencia o falla de red, conmuta automáticamente a plantillas locales verificadas.",
+            title: "Fallback Determinista",
+            text: "Ante fallos de red o latencia del proveedor LLM, responde con plantillas verificadas sin interrumpir el servicio.",
           },
           {
-            title: "Ingesta Criptográfica",
-            text: "Validación de integridad de documentos normativos mediante comparación de hashes SHA-256 en base de datos relacional.",
+            title: "Integridad Criptográfica",
+            text: "Verificación de documentos normativos ingesta a ingesta mediante hashes SHA-256.",
           },
         ],
       },
     },
     deepDive: {
       context:
-        "La UNETI requería un canal de atención unificado capaz de resolver miles de consultas recurrentes de estudiantes y aspirantes sin saturar al personal docente y administrativo.",
+        "Desarrollado dentro del equipo estudiantil/institucional de la UNETI para unificar la atención de consultas recurrentes sin comprometer la privacidad de los expedientes académicos.",
       challenge:
-        "Evitar a toda costa que el modelo alucine reglamentos inexistentes o filtre datos personales de estudiantes protegidos por normativas de privacidad institucional.",
+        "Impedir que un modelo de lenguaje inventara artículos reglamentarios o filtrara información sensible mediante técnicas de prompt injection.",
       architectureDetails: [
-        "Gateway en FastAPI desacoplado que actúa como orquestador de seguridad antes de cualquier inferencia.",
-        "Servidor MCP interno encapsulado en Docker que expone herramientas declaradas con contratos OpenAPI estrictos.",
-        "Almacenamiento de embeddings en ChromaDB utilizando cosine similarity y thresholds de corte conservadores (score >= 0.82).",
-        "Tokens OAuth 2.1 con claims específicos de herramientas que impiden llamadas no autorizadas entre servicios.",
+        "Gateway en FastAPI desacoplado que aplica validación de esquema y control de sesión antes de cualquier inferencia.",
+        "Servidor MCP interno ejecutado en Docker que expone herramientas tipadas de solo lectura.",
+        "Almacenamiento vectorial en ChromaDB con umbral de similitud conservador y metadatos de acceso.",
+        "Tokens OAuth 2.1 con scopes granulares por herramienta.",
       ],
       securityHighlights: [
-        "Filtro regex y NER (Named Entity Recognition) para redacción de cédulas, correos y números telefónicos previo al prompt.",
-        "Sanitización bidireccional contra Jailbreaks, indirect prompt injection y fugas de contexto del sistema.",
-        "Logging de auditoría estructurado en JSON con trazabilidad de transacciones.",
+        "Redacción previa de cédulas, correos electrónicos y tokens antes de construir el contexto del modelo.",
+        "Defensas activas contra indirect prompt injection en fragmentos recuperados.",
+        "Registro estructurado de auditoría sin exposición de PII en logs.",
       ],
       codeSnippet: {
         language: "python",
         filename: "mcp_tool_contract.py",
-        code: `# Contrato Estricto para Herramienta MCP en FastAPI
-from pydantic import BaseModel, Field
-from typing import Literal, Optional
+        code: `from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field
+
 
 class StudentRecordQuery(BaseModel):
-    student_id: str = Field(..., regex=r"^[V|E]-[0-9]{7,9}$")
+    """Contrato estricto de consulta de solo lectura para herramientas MCP."""
+
+    model_config = ConfigDict(frozen=True, str_strip_whitespace=True)
+
+    student_id: str = Field(..., pattern=r"^[VE]-[0-9]{7,9}$")
     query_scope: Literal["grades", "enrollment", "regulations"]
-    auth_token_hash: str
-    requester_role: str = Field(default="student")
-
-    class Config:
-        frozen = True
-        str_strip_whitespace = True
-
-# El agente MCP solo puede ejecutar acciones que satisfagan este esquema validado`,
+    auth_token_hash: str = Field(..., min_length=64, max_length=64)
+    requester_role: Literal["student", "support"] = "student"`,
       },
     },
   },
   {
     slug: "centinela",
-    name: "CENTINELA — Motor IDS/IPS Defensivo & Observatorio",
-    tagline: "Hackathon UNETI IA 2026 · Defensiva Activa & Machine Learning",
+    name: "CENTINELA — Motor IDS/IPS Defensivo",
+    tagline: "Hackathon UNETI IA 2026 · Detección de Anomalías & Observatorio SOC",
     badge: "MVP en IDS/IPS",
+    category: "Ciberseguridad",
+    role: "Jr. Software Developer — Gateway FastAPI, Scoring ML & Panel React",
     featured: true,
     summary:
-      "Inline Gateway en FastAPI que inspecciona tráfico HTTP en <10 ms de CPU, ejecuta cuarentena automática en modo IPS y combina Random Forest con análisis forense asistido por IA.",
-    githubUrl: "https://github.com/IVasquezRui",
-    demoUrl: "#",
+      "Gateway HTTP inline en FastAPI que inspecciona peticiones en <10 ms de CPU mediante reglas deterministas y un modelo Random Forest (NSL-KDD), con streaming de eventos en vivo vía SSE.",
+    problem:
+      "Los servicios web expuestos necesitan detectar y aislar patrones anómalos (SQLi, XSS, path traversal y escaneos automatizados) sin añadir latencia perceptible al tráfico legítimo.",
+    repoVisibility: "institutional",
     technologies: [
       "Python",
       "FastAPI",
@@ -184,123 +211,143 @@ class StudentRecordQuery(BaseModel):
       "SSE",
     ],
     metrics: [
-      { label: "Inspección Gateway", value: "< 10 ms", desc: "Tiempo de evaluación por paquete en capa de aplicación" },
-      { label: "Precisión Clasificador", value: "97.4%", desc: "Modelo Random Forest entrenado sobre dataset NSL-KDD" },
-      { label: "Cadena de Auditoría", value: "SHA-256", desc: "Hashes inmutables en PostgreSQL para peritaje legal" },
+      {
+        label: "Evaluación de Gateway",
+        value: "< 10 ms",
+        desc: "Tiempo de inspección por petición HTTP en CPU",
+      },
+      {
+        label: "Clasificador NSL-KDD",
+        value: "97.4%",
+        desc: "Precisión experimental sobre conjunto de prueba validado",
+      },
+      {
+        label: "Registro Forense",
+        value: "SHA-256",
+        desc: "Eventos sellados con hash en PostgreSQL",
+      },
+    ],
+    learnings: [
+      "Combinar reglas deterministas rápidas en primera línea antes de invocar inferencia ML mantiene la latencia acotada.",
+      "Separar la decisión de bloqueo (determinista/ML) de la síntesis narrativa del copiloto evita errores operativos por alucinaciones.",
+      "Uso de Server-Sent Events (SSE) como alternativa ligera a WebSockets para telemetría unidireccional hacia el panel SOC.",
     ],
     tabs: {
       demo: {
-        title: "Demo & Métricas en Vivo",
+        title: "Resumen Funcional",
         description:
-          "Puerta de enlace inline que analiza cada petición HTTP entrante. Si detecta patrones anómalos o firmas maliciosas, bloquea la IP en tiempo real y transmite el evento vía Server-Sent Events (SSE) a un panel SOC reactivo.",
+          "Puerta de enlace inline que evalúa cada solicitud HTTP entrante. Opera en modo pasivo de alerta (IDS) o de aislamiento automático de IPs maliciosas (IPS), transmitiendo eventos al panel SOC.",
         highlights: [
           {
             title: "Modo Dual IDS / IPS",
-            text: "Capacidad de operar en modo pasivo de alerta (IDS) o en modo defensivo activo de corte inmediato (IPS).",
+            text: "Permite auditar anomalías en observación o ejecutar cuarentena automática según el nivel de riesgo.",
           },
           {
-            title: "Dashboard SOC en Tiempo Real",
-            text: "Consola de operaciones en React con gráficos de frecuencia, ranking de vectores de ataque y stream de telemetría.",
+            title: "Observatorio en Tiempo Real",
+            text: "Interfaz React conectada vía SSE para visualizar eventos, firmas detectadas y métricas de tráfico.",
           },
         ],
       },
       architecture: {
-        title: "Pipeline de Detección & Gateway",
+        title: "Pipeline de Detección",
         description:
-          "Middleware asíncrono en FastAPI (:8080) con inspección de cabeceras, payloads y patrones de frecuencia. Ponderación híbrida entre reglas deterministas de corte instantáneo y evaluación de riesgo mediante scikit-learn.",
+          "Middleware asíncrono en FastAPI que extrae características del request, evalúa firmas OWASP y calcula score probabilístico con scikit-learn antes de reenviar al servicio destino.",
         highlights: [
           {
-            title: "Pipeline de Inferencia Rápida",
-            text: "Extracción vectorizada de 41 features del paquete y scoring probabilístico en menos de 10 ms de cómputo.",
+            title: "Inferencia Vectorizada",
+            text: "Modelo serializado cargado una sola vez al arranque del contenedor para evitar overhead por solicitud.",
           },
           {
             title: "Persistencia Auditada",
-            text: "Almacenamiento relacional en PostgreSQL con firmas SHA-256 encadenadas para garantizar la inmutabilidad de la evidencia.",
+            text: "Almacenamiento en PostgreSQL con hashes SHA-256 para preservar la integridad de cada incidente.",
           },
         ],
-        diagramAscii: `
-  [ Tráfico HTTP Cliente ] ---> [ Inline Gateway :8080 ]
-                                       |
-                   +-------------------+-------------------+
-                   |                                       |
-          [ Reglas Deterministas ]                [ Inferencia ML Random Forest ]
-          (SQLi, XSS, Path Trav)                  (Scoring de Anomalía NSL-KDD)
-                   |                                       |
-                   +-------------------+-------------------+
-                                       |
-                       [ Decision Engine: IDS / IPS ]
-                                       |
-                   +-------------------+-------------------+
-                   |                                       |
-          [ DROP & Blacklist ]                    [ ALLOW & Forward ]
-          (Notificación SSE al SOC)               (Servicio Destino)
-        `,
+        diagramAscii: `[ Tráfico HTTP ] ---> [ Inline Gateway :8080 ]
+                              |
+          +-------------------+-------------------+
+          |                                       |
+ [ Reglas Deterministas ]              [ Random Forest ML ]
+ (SQLi, XSS, Traversal)                (Scoring NSL-KDD)
+          |                                       |
+          +-------------------+-------------------+
+                              |
+              [ Motor de Decisión IDS / IPS ]
+                              |
+          +-------------------+-------------------+
+          |                                       |
+   [ DROP / Cuarentena ]                 [ ALLOW & Forward ]
+   (Evento SSE al Panel)                 (Servicio Destino)`,
       },
       aiControl: {
-        title: "Copiloto Forense con Fallback",
+        title: "Asistencia Forense Acotada",
         description:
-          "Asistente forense que genera resúmenes ejecutivos y recomendaciones de mitigación para el operador del SOC. Si el LLM experimenta latencia, el sistema emite plantillas analíticas deterministas sin interrumpir la operación.",
+          "Un módulo analítico resume incidentes para el operador; si el modelo externo no responde a tiempo, el sistema genera resúmenes estructurados mediante plantillas deterministas.",
         highlights: [
           {
             title: "Aislamiento de Decisión",
-            text: "El modelo generativo jamás decide el bloqueo o desbloqueo; su función es estrictamente de síntesis analítica y forense.",
+            text: "El modelo generativo nunca decide bloqueos ni modifica reglas de firewall.",
           },
           {
-            title: "Hash Inmutable",
-            text: "Cada reporte forense queda sellado criptográficamente vinculando el ID de incidente con su hash de payload.",
+            title: "Trazabilidad",
+            text: "Cada reporte queda vinculado al hash del payload inspeccionado en base de datos.",
           },
         ],
       },
     },
     deepDive: {
       context:
-        "Desarrollado y presentado en el Hackathon UNETI IA 2026 (Parque Tecnológico + Más Ciencia · IVIC) ante un jurado de especialistas en redes y seguridad de la información.",
+        "Prototipo desarrollado para el Hackathon UNETI IA 2026 (Parque Tecnológico + Más Ciencia · IVIC), enfocado en defensa activa de aplicaciones web.",
       challenge:
-        "Procesar tráfico HTTP continuo en una arquitectura de gateway sin inducir latencia perceptible a usuarios legítimos, neutralizando ataques dirigidos de denegación e inyección.",
+        "Ejecutar inspección de cabeceras y payloads sin convertirse en un cuello de botella para el servidor backend.",
       architectureDetails: [
-        "Reverse proxy inverso desarrollado sobre Starlette/FastAPI con streaming asíncrono y buffers de memoria controlados.",
-        "Modelo scikit-learn serializado en joblib de bajo overhead, cargado en memoria compartida al inicio del contenedor.",
-        "Emisor de eventos Server-Sent Events (SSE) nativo con canalización hacia clientes conectados al SOC.",
-        "Persistencia relacional en PostgreSQL con transacciones serializables y cálculo de hash SHA-256 pre-commit.",
+        "Reverse proxy asíncrono sobre FastAPI con lectura controlada de cuerpo de petición.",
+        "Clasificador Random Forest pre-cargado en memoria compartido en el ciclo lifespan de la aplicación.",
+        "Canalización de alertas hacia clientes del dashboard mediante Server-Sent Events (SSE).",
+        "Registro transaccional en PostgreSQL con sellado SHA-256.",
       ],
       securityHighlights: [
-        "Protección contra bypass de gateway mediante firmas de transporte interno seguras.",
-        "Bloqueo automático de IP en iptables / lista en memoria con expiración paramétrica (rate limit dinámico).",
-        "Validación exhaustiva de payloads JSON con Pydantic para neutralizar desbordamientos de buffer.",
+        "Detección temprana de firmas SQL Injection, XSS y traversal antes de tocar la lógica de negocio.",
+        "Lista de cuarentena temporal con expiración controlada para mitigar bloqueos permanentes por falsos positivos.",
+        "Validación estricta de esquemas en la API del observatorio SOC.",
       ],
       codeSnippet: {
         language: "python",
         filename: "gateway_interceptor.py",
-        code: `# Interceptor Inline de Seguridad con Doble Verificación
-async def inspect_incoming_traffic(request: Request) -> InspectionResult:
-    payload_hash = hashlib.sha256(await request.body()).hexdigest()
-    
-    # 1. Fase Determinista (Zero latency regex & OWASP patterns)
-    if is_deterministic_signature(request):
-        return InspectionResult(action="DROP", reason="SIGNATURE_MATCH", hash=payload_hash)
-        
-    # 2. Inferencia ML Vectorizada (<10ms)
-    features = extract_traffic_features(request)
-    anomaly_score = rf_classifier.predict_proba([features])[0][1]
-    
-    if anomaly_score > DANGER_THRESHOLD:
-        await quarantine_ip(request.client.host)
-        return InspectionResult(action="QUARANTINE", score=anomaly_score, hash=payload_hash)
-        
-    return InspectionResult(action="ALLOW", hash=payload_hash)`,
+        code: `import hashlib
+from fastapi import Request
+
+
+async def inspect_incoming_traffic(request: Request, classifier) -> dict:
+    body = await request.body()
+    payload_hash = hashlib.sha256(body).hexdigest()
+
+    if has_deterministic_owasp_signature(request.url.path, body):
+        return {"action": "DROP", "reason": "SIGNATURE_MATCH", "hash": payload_hash}
+
+    features = extract_traffic_features(request, len(body))
+    anomaly_score = float(classifier.predict_proba([features])[0][1])
+
+    if anomaly_score >= 0.85:
+        return {"action": "QUARANTINE", "score": anomaly_score, "hash": payload_hash}
+
+    return {"action": "ALLOW", "score": anomaly_score, "hash": payload_hash}`,
       },
     },
   },
   {
     slug: "sd-uneti",
     name: "SD-UNETI — Portal Institucional Headless",
-    tagline: "Secretaría Digital UNETI · Frontend Desacoplado & Headless CMS",
-    badge: "Listo para Producción",
+    tagline: "Secretaría Digital UNETI · Frontend Desacoplado & CI/CD",
+    badge: "Producción / Headless",
+    category: "Full-Stack Web",
+    role: "Jr. Software Developer — Frontend Next.js, Tipado GraphQL & CI/CD",
     featured: true,
     summary:
-      "Frontend desacoplado de alta velocidad en Next.js, React y TypeScript con WPGraphQL, MariaDB y 10 flujos automatizados de CI/CD con pentesting en GitHub Actions.",
+      "Frontend desacoplado en Next.js (App Router), React y TypeScript conectado a WordPress Headless vía WPGraphQL y MariaDB, respaldado por 10 flujos de validación y seguridad en GitHub Actions.",
+    problem:
+      "Un portal institucional basado únicamente en WordPress tradicional sufría exposición directa del panel administrativo y caídas de rendimiento ante picos de consultas académicas.",
+    repoVisibility: "public",
     githubUrl: "https://github.com/IVasquezRui/SD-UNETI",
-    demoUrl: "#",
     technologies: [
       "Next.js",
       "React",
@@ -309,108 +356,131 @@ async def inspect_incoming_traffic(request: Request) -> InspectionResult:
       "WPGraphQL",
       "MariaDB",
       "Docker",
-      "CI/CD",
+      "GitHub Actions",
     ],
     metrics: [
-      { label: "Lighthouse Performance", value: "99 / 100", desc: "Core Web Vitals óptimos con ISR y assets pre-renderizados" },
-      { label: "Pipelines de CI/CD", value: "10 Flujos", desc: "Validación de tipos, tests unitarios y pentesting continuo" },
-      { label: "Desacoplamiento", value: "100%", desc: "CMS administrativo aislado del tráfico público de visitantes" },
+      {
+        label: "Rendimiento Web",
+        value: "99 / 100",
+        desc: "Páginas pre-renderizadas con ISR y activos optimizados",
+      },
+      {
+        label: "Pipelines CI/CD",
+        value: "10 Flujos",
+        desc: "Linting, type-checking, build y escaneo automatizado",
+      },
+      {
+        label: "Aislamiento CMS",
+        value: "100%",
+        desc: "Backend editorial separado de la capa pública de lectura",
+      },
+    ],
+    learnings: [
+      "Reducir la superficie de ataque aislando el CMS en red privada mientras los visitantes consumen vistas estáticas/ISR en Next.js.",
+      "Integrar validación de tipos y escaneos automatizados (Nuclei / WPScan) en cada pull request previene regresiones.",
+      "Mantener los Server Components libres de estado innecesario reduce el tamaño del bundle JavaScript enviado al navegador.",
     ],
     tabs: {
       demo: {
-        title: "Demo & Arquitectura Desacoplada",
+        title: "Resumen Funcional",
         description:
-          "Plataforma institucional moderna que separa radicalmente la gestión de contenidos de la capa de entrega al usuario final. El backend WordPress funciona exclusivamente como API GraphQL privada, mientras que el frontend compila estáticamente con revalidación incremental (ISR).",
+          "Portal informativo de la Secretaría Digital que separa la edición de contenidos (WordPress privado) de la entrega pública al estudiante (Next.js App Router con caché incremental).",
         highlights: [
           {
-            title: "Carga Ultrarrápida (ISR)",
-            text: "Páginas servidas en milisegundos desde CDN global, actualizándose en segundo plano ante cambios en el CMS.",
+            title: "Entrega Estática con ISR",
+            text: "Publicación instantánea de resoluciones y cronogramas sin consultar la base de datos en cada visita.",
           },
           {
             title: "Superficie de Ataque Reducida",
-            text: "El WordPress no está expuesto a Internet público; solo el frontend Next.js recibe tráfico de los visitantes.",
+            text: "El tráfico público solo interactúa con el frontend Next.js; el CMS permanece aislado.",
           },
         ],
       },
       architecture: {
         title: "Arquitectura Headless & Pipelines",
         description:
-          "Frontend en Next.js (App Router) comunicándose vía WPGraphQL tipado con TypeScript. Entorno orquestado en Docker Compose con MariaDB optimizada y caché de consultas para evitar sobrecarga en la base de datos.",
+          "Next.js App Router consume consultas WPGraphQL tipadas en TypeScript. Orquestación reproducible en Docker Compose con MariaDB y flujos automáticos en GitHub Actions.",
         highlights: [
           {
-            title: "10 Flujos de CI/CD",
-            text: "Workflows en GitHub Actions que ejecutan linters, build tests, pruebas unitarias y análisis estático de seguridad.",
+            title: "10 Workflows de CI/CD",
+            text: "Automatización de pruebas, validación de tipos TypeScript, build y auditoría de dependencias.",
           },
           {
-            title: "Pentesting Automatizado",
-            text: "Escaneos de vulnerabilidades periódicos con Nuclei y WPScan antes de cualquier despliegue a producción.",
+            title: "Escaneo Automatizado",
+            text: "Ejecución periódica de Nuclei y WPScan antes de promover cambios.",
           },
         ],
-        diagramAscii: `
-  [ Usuario Final ] ---> [ Next.js Frontend (Edge CDN) ]
-                                    | (ISR Fetch / WPGraphQL)
-                                    v
-                    [ WordPress Headless API (Privado) ]
-                                    |
-                    [ MariaDB Conexión Segura ]
-        `,
+        diagramAscii: `[ Estudiante / Visitante ] ---> [ Next.js Frontend (RSC / ISR) ]
+                                            | (GraphQL + Cache)
+                                            v
+                              [ WordPress Headless Privado ]
+                                            |
+                                      [ MariaDB ]`,
       },
       aiControl: {
-        title: "Calidad de Código & Automatización",
+        title: "Calidad & Automatización",
         description:
-          "Scripts idempotentes en Python para sincronización de assets, optimización de imágenes en formatos modernos y verificación de integridad de enlaces rotos.",
+          "Scripts idempotentes en Python para verificación de enlaces rotos, sincronización de activos y control estricto de calidad en cada entrega.",
         highlights: [
           {
-            title: "Tipado Estricto de GraphQL",
-            text: "Generación automática de tipos TypeScript a partir del esquema GraphQL para evitar inconsistencias en runtime.",
+            title: "Contratos GraphQL Tipados",
+            text: "Interfaces TypeScript estrictas para prevenir errores en tiempo de ejecución ante cambios del CMS.",
           },
           {
-            title: "Hardening Defensivo",
-            text: "Políticas de seguridad de contenido (CSP), prevención de inyección en cabeceras y sanitización estricta de HTML.",
+            title: "Hardening Web",
+            text: "Cabeceras CSP, sanitización de HTML proveniente del CMS y políticas de caché.",
           },
         ],
       },
     },
     deepDive: {
       context:
-        "La Secretaría Digital de la UNETI requería un portal moderno, accesible y altamente confiable para publicar resoluciones, cronogramas y noticias académicas a miles de usuarios simultáneos.",
+        "Modernización del canal informativo de la Secretaría Digital UNETI para garantizar disponibilidad durante procesos masivos de inscripción y publicación de actas.",
       challenge:
-        "Mantener la facilidad de edición para los redactores de contenido en WordPress, pero eliminar por completo las vulnerabilidades comunes de WordPress y sus problemas de rendimiento en servidores compartidos.",
+        "Conservar el flujo editorial familiar de WordPress para el equipo administrativo eliminando la exposición pública de sus endpoints clásicos.",
       architectureDetails: [
-        "Next.js App Router con Server Components para renderizar todo el contenido estático sin JavaScript innecesario en el cliente.",
-        "Capa de consultas GraphQL optimizadas solicitando únicamente los campos requeridos para cada vista.",
-        "Revalidación bajo demanda (On-demand ISR) mediante webhooks seguros activados al publicar o editar contenido.",
-        "Contenerización completa en Docker con volúmenes persistentes y red interna aislada.",
+        "Uso de React Server Components para renderizar páginas de contenido sin enviar JavaScript innecesario al cliente.",
+        "Consultas WPGraphQL acotadas únicamente a los campos visibles por cada plantilla.",
+        "Revalidación incremental (ISR) con etiquetas de caché para actualizar contenido tras publicación.",
+        "Entorno contenerizado en Docker Compose para paridad entre desarrollo y despliegue.",
       ],
       securityHighlights: [
-        "WordPress bloqueado para tráfico externo: acceso administrativo restringido por IP y proxy inverso con autenticación.",
-        "Auditoría continua con Nuclei y WPScan en cada pull request para detectar plugins obsoletos o malas configuraciones.",
-        "Sanitización de HTML y renderizado seguro de fragmentos mediante librerías de parseo con cero scripts permitidos.",
+        "Acceso al panel de administración restringido en red privada.",
+        "Pipelines de verificación de seguridad continua en GitHub Actions.",
+        "Sanitización del HTML renderizado y cabeceras HTTP defensivas.",
       ],
       codeSnippet: {
         language: "typescript",
         filename: "graphql_client.ts",
-        code: `// Cliente GraphQL Tipado con Revalidación ISR en Next.js
-interface GraphQLResponse<T> {
-  data: T;
+        code: `interface GraphQLResponse<T> {
+  data?: T;
   errors?: Array<{ message: string }>;
 }
 
 export async function fetchFromHeadlessCMS<T>(
   query: string,
   variables: Record<string, unknown> = {},
-  revalidateTime = 3600
+  revalidateSeconds = 3600
 ): Promise<T> {
-  const res = await fetch(process.env.WORDPRESS_API_URL!, {
+  const endpoint = process.env.WORDPRESS_API_URL;
+  if (!endpoint) {
+    throw new Error("WORDPRESS_API_URL no configurada.");
+  }
+
+  const res = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query, variables }),
-    next: { revalidate: revalidateTime, tags: ["cms-content"] },
+    next: { revalidate: revalidateSeconds, tags: ["cms-content"] },
   });
 
+  if (!res.ok) {
+    throw new Error(\`Error HTTP \${res.status} al consultar CMS.\`);
+  }
+
   const json: GraphQLResponse<T> = await res.json();
-  if (json.errors?.length) {
-    throw new Error(\`GraphQL Error: \${json.errors[0].message}\`);
+  if (json.errors?.length || !json.data) {
+    throw new Error(json.errors?.[0]?.message ?? "Respuesta GraphQL vacía.");
   }
   return json.data;
 }`,

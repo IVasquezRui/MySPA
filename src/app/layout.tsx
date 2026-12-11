@@ -1,30 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import Navbar from "@/components/interactive/Navbar";
-import Footer from "@/components/sections/Footer";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#090a0f",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ivanvasquez.dev"),
-  title: "Iván Vásquez — Software Developer | Next.js, Python & AI Systems",
+  title: {
+    default: "Iván Vásquez — Jr. Software Developer | Desarrollador de Software Junior",
+    template: "%s | Iván Vásquez — Jr. Software Developer",
+  },
   description:
-    "Portafolio profesional de Iván Vásquez (@IVasquezRui). Software Developer especializado en Next.js (App Router), FastAPI (Python), Model Context Protocol (MCP) y Ciberseguridad Defensiva.",
+    "Portafolio profesional de Iván Vásquez (@IVasquezRui), Jr. Software Developer (Desarrollador de Software Junior). Proyectos en Next.js, TypeScript, Python (FastAPI), PostgreSQL y sistemas con IA aplicada.",
   keywords: [
     "Iván Vásquez",
-    "Software Developer",
-    "Next.js App Router",
-    "FastAPI",
+    "Jr. Software Developer",
+    "Desarrollador de Software Junior",
+    "Next.js",
+    "TypeScript",
     "Python",
-    "Model Context Protocol",
-    "MCP",
-    "ChromaDB",
-    "RAG",
+    "FastAPI",
     "PostgreSQL",
     "Docker",
     "UNETI",
@@ -32,17 +52,16 @@ export const metadata: Metadata = {
   authors: [{ name: "Iván Vásquez", url: "https://github.com/IVasquezRui" }],
   creator: "Iván Vásquez",
   openGraph: {
-    title: "Iván Vásquez — Software Developer",
+    title: "Iván Vásquez — Jr. Software Developer",
     description:
-      "Arquitectura Web Robusta, Microservicios con FastAPI y Sistemas Agénticos con Model Context Protocol.",
-    url: "https://github.com/IVasquezRui/MySPA",
-    siteName: "Iván Vásquez Portfolio",
+      "Desarrollador de Software Junior enfocado en arquitectura web limpia con Next.js, TypeScript, APIs en FastAPI y seguridad defensiva.",
+    siteName: "Iván Vásquez — Jr. Software Developer",
     images: [
       {
-        url: "/media/IvanHighTech.jpg",
+        url: "/images/ivan-profile.jpg",
         width: 1200,
         height: 630,
-        alt: "Iván Vásquez — Software Developer",
+        alt: "Iván Vásquez — Jr. Software Developer",
       },
     ],
     locale: "es_ES",
@@ -50,10 +69,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Iván Vásquez — Software Developer",
+    title: "Iván Vásquez — Jr. Software Developer",
     description:
-      "Arquitectura Web Robusta & Sistemas con IA. Especialista en Next.js, FastAPI y Agentes Autónomos.",
-    images: ["/media/IvanHighTech.jpg"],
+      "Desarrollador de Software Junior: Next.js, TypeScript, Python (FastAPI), PostgreSQL y Docker.",
+    images: ["/images/ivan-profile.jpg"],
   },
   robots: {
     index: true,
@@ -61,17 +80,54 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var stored = localStorage.getItem('myspa-theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var resolved = (stored === 'dark' || stored === 'light') ? stored : (prefersDark ? 'dark' : 'light');
+    var root = document.documentElement;
+    root.setAttribute('data-theme', resolved);
+    if (resolved === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    root.style.colorScheme = resolved;
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="dark scroll-smooth">
-      <body className="bg-[#090a0f] text-slate-100 font-sans antialiased selection:bg-violet-600 selection:text-white">
-        <Navbar />
-        <main className="min-h-screen relative">{children}</main>
-        <Footer />
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-primary text-ink-primary font-sans antialiased selection:bg-accent selection:text-accent-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-button focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-foreground focus:shadow-lg"
+        >
+          Saltar al contenido principal
+        </a>
+        <ThemeProvider>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

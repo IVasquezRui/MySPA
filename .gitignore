@@ -34,3 +34,13 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local agent skills directory (not part of app bundle)
+agency-agents/
+
+# Local QA reports, Docker setup, and test scripts
+QA-tests-IvanSPA-SPW.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+scripts/
