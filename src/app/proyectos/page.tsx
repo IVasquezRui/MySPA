@@ -6,7 +6,7 @@ import { ProjectCatalog } from "@/components/projects/ProjectCatalog";
 export const metadata: Metadata = {
   title: "Proyectos Técnicos",
   description:
-    "Catálogo de proyectos de Iván Vásquez (Jr. Software Developer): SISU (FastAPI + MCP + RAG), CENTINELA (IDS/IPS + scikit-learn) y SD-UNETI (Next.js + WPGraphQL + CI/CD).",
+    "Catálogo de 6 proyectos técnicos de Iván Vásquez (Jr. Software Developer): CENTINELA (IDS/IPS), VeneClave (TOTP Air-Gapped & IA Heurística), SD-UNETI (Next.js + WPGraphQL), Komodo (Go + FastAPI + Expo), VaultMap (Python CLI) y SISU (FastAPI + MCP + RAG).",
 };
 
 export default function ProyectosPage() {

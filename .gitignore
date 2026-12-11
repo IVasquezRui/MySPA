@@ -44,3 +44,7 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 scripts/
+
+# Local reference repos, raw docs, and LinkedIn screenshots
+hackathon-projects/
+docs/

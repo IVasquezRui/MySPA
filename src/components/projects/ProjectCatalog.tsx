@@ -7,8 +7,8 @@ import { ProjectCategory, ProjectDetail } from "@/data/projects";
 
 const CATEGORIES: Array<"Todos" | ProjectCategory> = [
   "Todos",
-  "Backend & IA",
   "Ciberseguridad",
+  "Backend & IA",
   "Full-Stack Web",
 ];
 
@@ -88,10 +88,10 @@ export function ProjectCatalog({ projects }: { projects: ProjectDetail[] }) {
                 ) : (
                   <span
                     className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated px-3 py-2 font-mono text-xs text-ink-muted"
-                    title="Código institucional privado"
+                    title="Código privado o institucional"
                   >
                     <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Repo institucional</span>
+                    <span>{project.repoLabel ?? "Repo institucional"}</span>
                   </span>
                 )}
 

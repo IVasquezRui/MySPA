@@ -88,7 +88,7 @@ export default async function ProyectoDetallePage({ params }: PageProps) {
           ) : (
             <span className="inline-flex items-center gap-2 rounded-lg border border-line-subtle bg-elevated px-3.5 py-2 font-mono text-xs text-ink-muted">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Repositorio institucional (acceso privado)</span>
+              <span>{project.repoLabel ?? "Repositorio institucional (acceso privado)"}</span>
             </span>
           )}
         </div>

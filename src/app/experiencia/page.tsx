@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Award, Briefcase, CheckCircle2, GraduationCap } from "lucide-react";
+import { Award, Briefcase, CheckCircle2, ExternalLink, GraduationCap } from "lucide-react";
 import {
   certificationsData,
   engineeringPrinciples,
@@ -115,41 +115,68 @@ export default function ExperienciaPage() {
       <section aria-labelledby="certs-heading" className="space-y-6">
         <div>
           <h2 id="certs-heading" className="text-2xl font-bold text-ink-primary">
-            Simulaciones Laborales &amp; Certificaciones
+            Certificados, Hackathons &amp; Simulaciones Laborales
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">
-            Prácticas guiadas de la plataforma Forage orientadas a estándares de industria.
+            Certificaciones verificables de participación en hackathons presenciales y simulaciones prácticas en Forage.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {certificationsData.map((cert) => (
             <article
               key={cert.id}
               className="editorial-card rounded-2xl p-6 flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-mono text-xs text-accent">
-                  <Award className="h-4 w-4" aria-hidden="true" />
-                  <span>{cert.organization}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-accent">
+                    <Award className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{cert.organization}</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-ink-muted">
+                    {cert.period}
+                  </span>
                 </div>
+
                 <h3 className="text-base font-bold text-ink-primary">
                   {cert.role}
                 </h3>
+
                 <p className="text-sm leading-relaxed text-ink-secondary">
                   {cert.description}
                 </p>
+
+                {cert.credentialId && (
+                  <p className="font-mono text-[11px] text-ink-muted pt-1">
+                    Código de verificación: <span className="text-ink-primary">{cert.credentialId}</span>
+                  </p>
+                )}
               </div>
 
-              <div className="flex flex-wrap gap-1.5 border-t border-line-subtle pt-3">
-                {cert.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded border border-line-subtle bg-primary px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {cert.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded border border-line-subtle bg-primary px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                {cert.certificateUrl && (
+                  <a
+                    href={cert.certificateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-print inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-primary px-3 py-1.5 font-mono text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent-soft"
                   >
-                    {skill}
-                  </span>
-                ))}
+                    <span>Ver PDF</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </article>
           ))}

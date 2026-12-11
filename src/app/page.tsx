@@ -198,12 +198,12 @@ export default function HomePage() {
             href="/proyectos"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
           >
-            <span>Ver catálogo y filtros</span>
+            <span>Ver los {projectsData.length} proyectos y filtros</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {featuredProjects.map((project, idx) => (
             <MotionReveal key={project.slug} delay={idx * 0.06}>
               <article className="editorial-card flex h-full flex-col justify-between rounded-2xl p-6">

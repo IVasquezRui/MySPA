@@ -8,24 +8,26 @@ export interface ExperienceItem {
   current?: boolean;
   type: "job" | "education" | "certification";
   skills: string[];
+  credentialId?: string;
+  certificateUrl?: string;
 }
 
 export const experiencesData: ExperienceItem[] = [
   {
     id: "uneti-dev",
-    period: "2026 — Actualidad",
+    period: "Feb 2026 — Actualidad",
     role: "Jr. Software Developer (Desarrollador de Software Junior)",
     organization: "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
     location: "Caracas, Venezuela",
     description:
-      "Participación activa en el desarrollo de plataformas institucionales: frontend desacoplado de SD-UNETI (Next.js App Router y WPGraphQL), backend FastAPI e integración MCP/RAG para el asistente académico SISU, y prototipo defensivo CENTINELA (IDS/IPS con scikit-learn) presentado en el Hackathon UNETI IA 2026.",
+      "Desarrollo de plataformas web e infraestructura institucional: portal headless SD-UNETI (Next.js App Router, WPGraphQL, seed portable en Python y 10 workflows CI/CD) y participación en la Célula 04 del asistente virtual SISU (FastAPI, MCP, RAG). Participación destacada en el Hackathon UNETI IA 2026 (Centinela — Motor IDS/IPS) y el Hackathon Venezuela Innova 2026 del Mincyt (VeneClave — Motor Heurístico Zero-PII y RBAC).",
     current: true,
     type: "job",
-    skills: ["Next.js", "TypeScript", "Python", "FastAPI", "MCP", "PostgreSQL", "Docker"],
+    skills: ["Next.js", "TypeScript", "Python", "FastAPI", "Litestar", "PostgreSQL", "Docker"],
   },
   {
     id: "dyaca-it",
-    period: "2024 — 2025",
+    period: "Nov 2024 — Abr 2025",
     role: "Soporte IT & Sistemas",
     organization: "Inversiones Dyaca 1812, C.A.",
     location: "Caracas, Venezuela",
@@ -36,9 +38,9 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: "dem-tsj",
-    period: "2022 — 2024",
-    role: "Analista Profesional I — Dirección de Informática",
-    organization: "Tribunal Supremo de Justicia (DEM-TSJ) · Jurisdicción Disciplinaria Judicial",
+    period: "Abr 2022 — Feb 2024",
+    role: "Analista de TI — Dirección de Informática",
+    organization: "Jurisdicción Disciplinaria Judicial (DEM-TSJ)",
     location: "Caracas, Venezuela",
     description:
       "Administración de servicios compartidos sobre servidores Linux (Samba), soporte a infraestructura de red y cableado estructurado, y atención de incidencias corporativas garantizando continuidad operativa.",
@@ -47,51 +49,70 @@ export const experiencesData: ExperienceItem[] = [
   },
   {
     id: "uneti-student",
-    period: "En Curso",
+    period: "Sep 2025 — En Curso",
     role: "Estudiante de Ingeniería Informática",
     organization: "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
     location: "Caracas, Venezuela",
     description:
-      "Formación académica en fundamentos de ciencias de la computación, estructuras de datos, algoritmos, bases de datos relacionales, redes y arquitectura de software aplicada a proyectos reales.",
+      "Formación académica en ciencias de la computación, estructuras de datos, algoritmos, bases de datos relacionales, redes y arquitectura de software, complementada con proyectos institucionales y hackathons de ciberseguridad e IA.",
     current: true,
     type: "education",
-    skills: ["Ingeniería de Software", "Estructuras de Datos", "Bases de Datos", "Redes"],
+    skills: ["Ingeniería de Software", "Estructuras de Datos", "Bases de Datos", "Ciberseguridad"],
   },
 ];
 
 export const certificationsData: ExperienceItem[] = [
   {
+    id: "hackathon-uneti-2026",
+    period: "13–14 Nov 2026 · Hackathon Presencial",
+    role: "Certificado de Participación — Hackathon UNETI IA 2026",
+    organization: "Comité Organizador · UNETI (Parque Tecnológico + Más Ciencia)",
+    location: "Caracas, Venezuela",
+    description:
+      "Edición dedicada a Inteligencia Artificial Ética y Ciberseguridad. Desarrollo del motor determinista IDS/IPS, normalizador anti-evasión y suite de 97 pruebas QA para el proyecto CENTINELA.",
+    type: "certification",
+    credentialId: "4D25D469",
+    certificateUrl: "/certificates/hackathon-uneti-ia-2026.pdf",
+    skills: ["IA Ética", "Ciberseguridad Defensiva", "FastAPI", "MITRE ATT&CK"],
+  },
+  {
     id: "forage-datacom",
-    period: "Forage · Simulación Laboral",
+    period: "21 Ago 2026 · Forage Job Simulation",
     role: "Software Development Job Simulation",
-    organization: "Datacom",
+    organization: "Datacom (Forage)",
     location: "Remoto",
     description:
-      "Revisión técnica de aplicaciones web, diagnóstico de fallos funcionales y análisis de causa raíz para corrección de errores en código existente.",
+      "Tareas prácticas completadas en revisión de aplicaciones web (software review), identificación de causa raíz y corrección de defectos funcionales.",
     type: "certification",
-    skills: ["Code Review", "Debugging", "Root Cause Analysis"],
+    credentialId: "6a7bc7884632498c7fd217de",
+    certificateUrl: "/certificates/forage-datacom-software-development.pdf",
+    skills: ["Software Review", "Root Cause Analysis", "Bug Fixing"],
   },
   {
     id: "forage-ba",
-    period: "Forage · Simulación Laboral",
+    period: "12 Ago 2026 · Forage Job Simulation",
     role: "Data Science Job Simulation",
-    organization: "British Airways",
+    organization: "British Airways (Forage)",
     location: "Remoto",
     description:
-      "Análisis exploratorio de datos de comportamiento de clientes y entrenamiento de modelos predictivos de clasificación con Python y scikit-learn.",
+      "Modelado predictivo de elegibilidad de salas en Heathrow Terminal 3 y predicción de comportamiento de compra de clientes con Python.",
     type: "certification",
-    skills: ["Python", "scikit-learn", "Análisis de Datos"],
+    credentialId: "6a7311ec860664465958e134",
+    certificateUrl: "/certificates/forage-british-airways-data-science.pdf",
+    skills: ["Python", "Data Science", "Predictive Modeling"],
   },
   {
-    id: "forage-cyber",
-    period: "Forage · Simulación Laboral",
+    id: "forage-mastercard",
+    period: "5 Ago 2026 · Forage Job Simulation",
     role: "Cybersecurity Job Simulation",
-    organization: "Programa de Ciberseguridad (Forage)",
+    organization: "Mastercard (Forage)",
     location: "Remoto",
     description:
-      "Evaluación de vectores de ingeniería social, diseño de pruebas de concienciación contra phishing y documentación de medidas de mitigación.",
+      "Diseño de simulaciones de correos de phishing e interpretación de resultados para fortalecer la concienciación y defensa humana.",
     type: "certification",
-    skills: ["Seguridad Defensiva", "Análisis de Riesgos", "Mitigación"],
+    credentialId: "6a7204638497bd6cfc299857",
+    certificateUrl: "/certificates/forage-mastercard-cybersecurity.pdf",
+    skills: ["Phishing Simulation", "Risk Analysis", "Cybersecurity Awareness"],
   },
 ];
 
@@ -109,11 +130,11 @@ export const engineeringPrinciples = [
   {
     title: "Seguridad Defensiva desde el Inicio",
     description:
-      "Validación estricta de entradas en backend, protección de datos personales (PII), cabeceras HTTP seguras y principio de mínimo privilegio en rutas y tokens.",
+      "Validación estricta de entradas en backend, protección de datos personales (Zero-PII), cabeceras HTTP seguras y principio de mínimo privilegio en rutas y tokens.",
   },
   {
     title: "Rendimiento Medible",
     description:
-      "Prioridad a Server Components (RSC), generación estática (SSG) para contenido sin estado por usuario, imágenes optimizadas y cero dependencias pesadas innecesarias.",
+      "Prioridad a Server Components (RSC), generación estática (SSG), motores deterministas de baja latencia e imágenes optimizadas sin dependencias innecesarias.",
   },
 ];
